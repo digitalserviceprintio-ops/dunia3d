@@ -1,0 +1,6 @@
+{
+  "name": "Dunia Ceria 3D",
+  "description": "Aplikasi media pembelajaran interaktif berbasis 3D untuk anak TK usia 4–6 tahun dengan pulau taman bermain 3D, maskot Ceri, dan 10 modul belajar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

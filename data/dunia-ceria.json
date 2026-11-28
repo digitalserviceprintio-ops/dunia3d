@@ -1,0 +1,609 @@
+{
+  "adminCredentialHash": null,
+  "adminCredentialSalt": null,
+  "users": [
+    {
+      "id": "user-parent-demo",
+      "full_name": "Ibu Sari (Guru TK)",
+      "email": "guru@duniaceria.id",
+      "role": "teacher",
+      "password_hash": "6c4683d9a5cca004a1206d0bcc0b2c0e5421bd72c402140360eb3e2b9c5788afa34bc19563d31fe0514d5b2c20f28feb33e38a92ca113aa115319000e58e8d35",
+      "password_salt": "619e2241c23aa930e7b7b03237224c4e",
+      "created_at": "2026-11-28T14:19:04.795Z"
+    }
+  ],
+  "children": [
+    {
+      "id": "child-bintang",
+      "parent_id": "user-parent-demo",
+      "name": "Bintang",
+      "avatar": "ceri",
+      "birth_year": 2021,
+      "created_at": "2026-11-28T14:19:04.795Z"
+    },
+    {
+      "id": "child-nadia",
+      "parent_id": "user-parent-demo",
+      "name": "Nadia",
+      "avatar": "kucing",
+      "birth_year": 2020,
+      "created_at": "2026-11-28T14:19:04.795Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-colors",
+      "name": "Mengenal Warna",
+      "slug": "colors",
+      "description": "Kenali 10 warna ceria, mencocokkan warna, mencampur warna, dan mewarnai objek.",
+      "thumbnail": "colors",
+      "sort_order": 1,
+      "is_active": true,
+      "color_hex": "#FF6B6B",
+      "building_name": "Rumah Warna"
+    },
+    {
+      "id": "cat-drawing",
+      "name": "Menggambar & Mewarnai",
+      "slug": "drawing",
+      "description": "Studio kanvas bebas dengan kuas, palet warna, penghapus, dan 8 template lucu.",
+      "thumbnail": "drawing",
+      "sort_order": 2,
+      "is_active": true,
+      "color_hex": "#F59E0B",
+      "building_name": "Studio Seni"
+    },
+    {
+      "id": "cat-counting",
+      "name": "Berhitung",
+      "slug": "counting",
+      "description": "Belajar angka 1–20, menghitung objek 3D, penjumlahan dan pengurangan sederhana.",
+      "thumbnail": "counting",
+      "sort_order": 3,
+      "is_active": true,
+      "color_hex": "#38BDF8",
+      "building_name": "Taman Angka"
+    },
+    {
+      "id": "cat-shapes",
+      "name": "Mengenal Bentuk",
+      "slug": "shapes",
+      "description": "Putar bentuk 3D lingkaran, segitiga, persegi, oval, bintang, dan hati.",
+      "thumbnail": "shapes",
+      "sort_order": 4,
+      "is_active": true,
+      "color_hex": "#A855F7",
+      "building_name": "Kebun Bentuk"
+    },
+    {
+      "id": "cat-alphabet",
+      "name": "Huruf & Membaca",
+      "slug": "alphabet",
+      "description": "Mengenal huruf A–Z, huruf vokal, mencocokkan gambar, dan mengeja kata.",
+      "thumbnail": "alphabet",
+      "sort_order": 5,
+      "is_active": true,
+      "color_hex": "#10B981",
+      "building_name": "Perpustakaan"
+    },
+    {
+      "id": "cat-animals",
+      "name": "Hewan & Alam",
+      "slug": "animals",
+      "description": "Jelajahi hewan darat, laut, udara, buah, sayuran, dan bagian tumbuhan.",
+      "thumbnail": "animals",
+      "sort_order": 6,
+      "is_active": true,
+      "color_hex": "#22C55E",
+      "building_name": "Kebun Binatang"
+    },
+    {
+      "id": "cat-vehicles",
+      "name": "Kendaraan & Profesi",
+      "slug": "vehicles",
+      "description": "Kenali mobil, kereta, pesawat, kapal, serta profesi dokter, guru, polisi, petani.",
+      "thumbnail": "vehicles",
+      "sort_order": 7,
+      "is_active": true,
+      "color_hex": "#0EA5E9",
+      "building_name": "Kota Mini"
+    },
+    {
+      "id": "cat-puzzle",
+      "name": "Puzzle & Logika",
+      "slug": "puzzle",
+      "description": "Asah logika dengan puzzle gambar, mencocokkan pasangan, pola, dan ukuran.",
+      "thumbnail": "puzzle",
+      "sort_order": 8,
+      "is_active": true,
+      "color_hex": "#EC4899",
+      "building_name": "Taman Puzzle"
+    },
+    {
+      "id": "cat-health",
+      "name": "Tubuh & Kesehatan",
+      "slug": "health",
+      "description": "Belajar anggota tubuh, pancaindra, cuci tangan, gosok gigi, dan makanan sehat.",
+      "thumbnail": "health",
+      "sort_order": 9,
+      "is_active": true,
+      "color_hex": "#14B8A6",
+      "building_name": "Klinik Sehat"
+    },
+    {
+      "id": "cat-music",
+      "name": "Musik & Kreativitas",
+      "slug": "music",
+      "description": "Mainkan piano ceria, tebak suara alat musik, ikuti irama dan gerakan.",
+      "thumbnail": "music",
+      "sort_order": 10,
+      "is_active": true,
+      "color_hex": "#F97316",
+      "building_name": "Panggung Musik"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "les-color-1",
+      "category_id": "cat-colors",
+      "title": "10 Warna Ceria",
+      "description": "Kenali warna dasar di sekitar kita",
+      "difficulty": "mudah",
+      "thumbnail": "colors",
+      "audio_url": "",
+      "is_active": true
+    },
+    {
+      "id": "les-color-2",
+      "category_id": "cat-colors",
+      "title": "Lab Campur Warna",
+      "description": "Campur dua warna dan lihat keajaibannya!",
+      "difficulty": "sedang",
+      "thumbnail": "colors",
+      "audio_url": "",
+      "is_active": true
+    },
+    {
+      "id": "les-draw-1",
+      "category_id": "cat-drawing",
+      "title": "Kanvas & Template Ceria",
+      "description": "Gambar bebas atau warnai 8 template lucu",
+      "difficulty": "mudah",
+      "thumbnail": "drawing",
+      "audio_url": "",
+      "is_active": true
+    },
+    {
+      "id": "les-count-1",
+      "category_id": "cat-counting",
+      "title": "Angka 1 sampai 20",
+      "description": "Menghitung buah, hewan, dan mainan 3D",
+      "difficulty": "mudah",
+      "thumbnail": "counting",
+      "audio_url": "",
+      "is_active": true
+    },
+    {
+      "id": "les-count-2",
+      "category_id": "cat-counting",
+      "title": "Tambah & Kurang Seru",
+      "description": "Penjumlahan dan pengurangan sederhana",
+      "difficulty": "sedang",
+      "thumbnail": "counting",
+      "audio_url": "",
+      "is_active": true
+    },
+    {
+      "id": "les-shape-1",
+      "category_id": "cat-shapes",
+      "title": "7 Bentuk Geometri 3D",
+      "description": "Putar dan tebak bentuk 3D di kebun bentuk",
+      "difficulty": "mudah",
+      "thumbnail": "shapes",
+      "audio_url": "",
+      "is_active": true
+    },
+    {
+      "id": "les-alpha-1",
+      "category_id": "cat-alphabet",
+      "title": "Huruf A–Z & Vokal",
+      "description": "Pelafalan huruf dan mengeja kata sederhana",
+      "difficulty": "mudah",
+      "thumbnail": "alphabet",
+      "audio_url": "",
+      "is_active": true
+    },
+    {
+      "id": "les-animal-1",
+      "category_id": "cat-animals",
+      "title": "Habitat Hewan & Tumbuhan",
+      "description": "Hewan darat, laut, udara, buah, dan sayur",
+      "difficulty": "mudah",
+      "thumbnail": "animals",
+      "audio_url": "",
+      "is_active": true
+    },
+    {
+      "id": "les-veh-1",
+      "category_id": "cat-vehicles",
+      "title": "Kendaraan & Profesi Hebat",
+      "description": "Kenali kendaraan dan pahlawan di kota mini",
+      "difficulty": "mudah",
+      "thumbnail": "vehicles",
+      "audio_url": "",
+      "is_active": true
+    },
+    {
+      "id": "les-puz-1",
+      "category_id": "cat-puzzle",
+      "title": "Puzzle Gambar & Pola",
+      "description": "Susun puzzle, cari pasangan, dan lengkapi pola",
+      "difficulty": "sedang",
+      "thumbnail": "puzzle",
+      "audio_url": "",
+      "is_active": true
+    },
+    {
+      "id": "les-health-1",
+      "category_id": "cat-health",
+      "title": "Kebiasaan Sehat Setiap Hari",
+      "description": "Anggota tubuh, cuci tangan, gosok gigi, dan gizi",
+      "difficulty": "mudah",
+      "thumbnail": "health",
+      "audio_url": "",
+      "is_active": true
+    },
+    {
+      "id": "les-music-1",
+      "category_id": "cat-music",
+      "title": "Piano & Alat Musik Ceria",
+      "description": "Mainkan nada musik dan tebak suaranya",
+      "difficulty": "mudah",
+      "thumbnail": "music",
+      "audio_url": "",
+      "is_active": true
+    }
+  ],
+  "activities": [
+    {
+      "id": "act-colors-explore",
+      "lesson_id": "les-color-1",
+      "title": "Kenali & Cocokkan Warna",
+      "activity_type": "colors_interactive",
+      "content": {
+        "mode": "explore_and_match"
+      },
+      "sort_order": 1
+    },
+    {
+      "id": "act-colors-mix",
+      "lesson_id": "les-color-2",
+      "title": "Mencampur Warna Ajaib",
+      "activity_type": "colors_mix",
+      "content": {
+        "mode": "mix"
+      },
+      "sort_order": 2
+    },
+    {
+      "id": "act-drawing-studio",
+      "lesson_id": "les-draw-1",
+      "title": "Studio Menggambar & Mewarnai",
+      "activity_type": "drawing_canvas",
+      "content": {
+        "templates": 8
+      },
+      "sort_order": 1
+    },
+    {
+      "id": "act-counting-1",
+      "lesson_id": "les-count-1",
+      "title": "Hitung Objek 1–20",
+      "activity_type": "counting_objects",
+      "content": {
+        "max": 20
+      },
+      "sort_order": 1
+    },
+    {
+      "id": "act-counting-2",
+      "lesson_id": "les-count-2",
+      "title": "Penjumlahan & Pengurangan",
+      "activity_type": "counting_math",
+      "content": {
+        "ops": [
+          "+",
+          "-"
+        ]
+      },
+      "sort_order": 2
+    },
+    {
+      "id": "act-shapes-3d",
+      "lesson_id": "les-shape-1",
+      "title": "Jelajah Bentuk 3D",
+      "activity_type": "shapes_3d",
+      "content": {
+        "shapes": 7
+      },
+      "sort_order": 1
+    },
+    {
+      "id": "act-alphabet-az",
+      "lesson_id": "les-alpha-1",
+      "title": "Huruf A–Z & Mengeja Kata",
+      "activity_type": "alphabet_phonics",
+      "content": {
+        "letters": 26
+      },
+      "sort_order": 1
+    },
+    {
+      "id": "act-animals-world",
+      "lesson_id": "les-animal-1",
+      "title": "Hewan, Buah & Bagian Tumbuhan",
+      "activity_type": "animals_nature",
+      "content": {
+        "habitats": [
+          "darat",
+          "laut",
+          "udara"
+        ]
+      },
+      "sort_order": 1
+    },
+    {
+      "id": "act-vehicles-jobs",
+      "lesson_id": "les-veh-1",
+      "title": "Kenali Kendaraan & Profesi",
+      "activity_type": "vehicles_professions",
+      "content": {
+        "items": 9
+      },
+      "sort_order": 1
+    },
+    {
+      "id": "act-puzzle-logic",
+      "lesson_id": "les-puz-1",
+      "title": "Puzzle Gambar & Logika",
+      "activity_type": "puzzle_arena",
+      "content": {
+        "games": 4
+      },
+      "sort_order": 1
+    },
+    {
+      "id": "act-health-body",
+      "lesson_id": "les-health-1",
+      "title": "Tubuh Sehat & Kebersihan Diri",
+      "activity_type": "health_habits",
+      "content": {
+        "steps": 6
+      },
+      "sort_order": 1
+    },
+    {
+      "id": "act-music-piano",
+      "lesson_id": "les-music-1",
+      "title": "Piano Ceria & Tebak Instrumen",
+      "activity_type": "music_studio",
+      "content": {
+        "notes": 8
+      },
+      "sort_order": 1
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-color-1",
+      "activity_id": "act-colors-explore",
+      "question": "Buah apel yang segar dan manis biasanya berwarna apa?",
+      "options": [
+        "Merah",
+        "Biru",
+        "Hitam",
+        "Ungu"
+      ],
+      "correct_answer": "Merah",
+      "explanation": "Apel yang matang berwarna Merah cerah!"
+    },
+    {
+      "id": "q-color-2",
+      "activity_id": "act-colors-mix",
+      "question": "Jika warna Merah dicampur dengan Kuning, menjadi warna apa?",
+      "options": [
+        "Jingga",
+        "Hijau",
+        "Biru",
+        "Cokelat"
+      ],
+      "correct_answer": "Jingga",
+      "explanation": "Merah ditambah Kuning menghasilkan warna Jingga seperti buah jeruk!"
+    },
+    {
+      "id": "q-count-1",
+      "activity_id": "act-counting-1",
+      "question": "Ada 3 apel di keranjang, lalu ditambah 2 apel lagi. Berapa jumlah semua apel?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ],
+      "correct_answer": "5",
+      "explanation": "3 ditambah 2 sama dengan 5 apel segar!"
+    },
+    {
+      "id": "q-shape-1",
+      "activity_id": "act-shapes-3d",
+      "question": "Bentuk mana yang bulat sempurna seperti bola?",
+      "options": [
+        "Lingkaran",
+        "Segitiga",
+        "Persegi",
+        "Bintang"
+      ],
+      "correct_answer": "Lingkaran",
+      "explanation": "Lingkaran berbentuk bulat dan tidak memiliki sudut lancip!"
+    },
+    {
+      "id": "q-alpha-1",
+      "activity_id": "act-alphabet-az",
+      "question": "Kata APEL diawali dengan huruf vokal apa?",
+      "options": [
+        "A",
+        "I",
+        "U",
+        "O"
+      ],
+      "correct_answer": "A",
+      "explanation": "A untuk Apel! A adalah salah satu huruf vokal."
+    },
+    {
+      "id": "q-animal-1",
+      "activity_id": "act-animals-world",
+      "question": "Hewan mana yang berenang di laut?",
+      "options": [
+        "Ikan Paus",
+        "Gajah",
+        "Kupu-kupu",
+        "Kelinci"
+      ],
+      "correct_answer": "Ikan Paus",
+      "explanation": "Ikan Paus hidup dan berenang di laut yang luas!"
+    },
+    {
+      "id": "q-veh-1",
+      "activity_id": "act-vehicles-jobs",
+      "question": "Siapa yang bertugas memeriksa dan menyembuhkan pasien sakit?",
+      "options": [
+        "Dokter",
+        "Petani",
+        "Pilot",
+        "Masinis"
+      ],
+      "correct_answer": "Dokter",
+      "explanation": "Dokter bekerja di klinik atau rumah sakit untuk merawat kesehatan kita."
+    },
+    {
+      "id": "q-health-1",
+      "activity_id": "act-health-body",
+      "question": "Kapan waktu terbaik untuk mencuci tangan dengan sabun?",
+      "options": [
+        "Sebelum makan",
+        "Saat tidur",
+        "Saat menonton TV",
+        "Tidak perlu"
+      ],
+      "correct_answer": "Sebelum makan",
+      "explanation": "Mencuci tangan sebelum makan membuat kuman hilang sehingga perut tetap sehat."
+    },
+    {
+      "id": "q-music-1",
+      "activity_id": "act-music-piano",
+      "question": "Alat musik mana yang dimainkan dengan cara dipukul pelan memakai stik?",
+      "options": [
+        "Drum",
+        "Seruling",
+        "Gitar",
+        "Piano"
+      ],
+      "correct_answer": "Drum",
+      "explanation": "Drum menghasilkan suara ketukan berirama saat dipukul."
+    }
+  ],
+  "progress": [
+    {
+      "id": "prog-seed-1",
+      "child_id": "child-bintang",
+      "activity_id": "act-colors-explore",
+      "category_slug": "colors",
+      "score": 100,
+      "stars": 3,
+      "completed": true,
+      "duration_seconds": 95,
+      "completed_at": "2026-11-28T14:19:04.795Z"
+    },
+    {
+      "id": "prog-seed-2",
+      "child_id": "child-bintang",
+      "activity_id": "act-counting-1",
+      "category_slug": "counting",
+      "score": 100,
+      "stars": 3,
+      "completed": true,
+      "duration_seconds": 120,
+      "completed_at": "2026-11-28T14:19:04.795Z"
+    },
+    {
+      "id": "prog-seed-3",
+      "child_id": "child-nadia",
+      "activity_id": "act-alphabet-az",
+      "category_slug": "alphabet",
+      "score": 100,
+      "stars": 3,
+      "completed": true,
+      "duration_seconds": 110,
+      "completed_at": "2026-11-28T14:19:04.795Z"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "ach-seed-1",
+      "child_id": "child-bintang",
+      "badge_name": "Penjelajah Warna",
+      "description": "Menyelesaikan petualangan warna pertama bersama Ceri!",
+      "earned_at": "2026-11-28T14:19:04.795Z"
+    }
+  ],
+  "drawings": [],
+  "assets": [
+    {
+      "id": "ast-1",
+      "name": "Pulau Fantasi 3D",
+      "asset_type": "3d-model",
+      "bucket": "3d-models",
+      "file_url": "procedural://island-world",
+      "category_id": "cat-colors",
+      "created_at": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "ast-2",
+      "name": "Maskot Ceri 3D",
+      "asset_type": "3d-model",
+      "bucket": "avatars",
+      "file_url": "procedural://ceri-mascot",
+      "category_id": null,
+      "created_at": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "ast-3",
+      "name": "Paket Gambar Hewan & Alam",
+      "asset_type": "image",
+      "bucket": "learning-images",
+      "file_url": "procedural://animals-pack",
+      "category_id": "cat-animals",
+      "created_at": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "ast-4",
+      "name": "Audio Pelafalan Ceri (ID)",
+      "asset_type": "audio",
+      "bucket": "learning-audio",
+      "file_url": "speech://id-ID/ceri",
+      "category_id": "cat-alphabet",
+      "created_at": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "settings": [
+    {
+      "id": "set-default",
+      "user_id": "user-parent-demo",
+      "sound_enabled": true,
+      "music_enabled": true,
+      "voice_enabled": true,
+      "daily_limit_minutes": 45,
+      "disabled_categories": []
+    }
+  ]
+}

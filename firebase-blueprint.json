@@ -1,0 +1,226 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private parent or teacher account profile stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 150 },
+        "role": { "type": "string", "enum": ["parent", "teacher"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Server/admin authorization marker document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Audio, daily time limit, and category filter preferences per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "soundEnabled": { "type": "boolean" },
+        "musicEnabled": { "type": "boolean" },
+        "voiceEnabled": { "type": "boolean" },
+        "dailyLimitMinutes": { "type": "number" },
+        "disabledCategories": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "soundEnabled", "musicEnabled", "voiceEnabled", "dailyLimitMinutes", "disabledCategories", "updatedAt"]
+    },
+    "ChildProfile": {
+      "title": "ChildProfile",
+      "description": "Child learning profile managed by a parent or teacher.",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "avatar": { "type": "string", "enum": ["ceri", "kucing", "kelinci", "singa", "astronot"] },
+        "birthYear": { "type": "number" },
+        "totalStars": { "type": "number" },
+        "completedCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentId", "name", "avatar", "birthYear", "totalStars", "completedCount", "createdAt", "updatedAt"]
+    },
+    "ProgressRecord": {
+      "title": "ProgressRecord",
+      "description": "Completed learning activity record for a child.",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "childId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activityId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "categorySlug": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "score": { "type": "number" },
+        "stars": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "durationSeconds": { "type": "number" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentId", "childId", "activityId", "categorySlug", "score", "stars", "completed", "durationSeconds", "completedAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Milestone badge earned by a child.",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "childId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "badgeName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "earnedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentId", "childId", "badgeName", "description", "earnedAt"]
+    },
+    "DrawingRecord": {
+      "title": "DrawingRecord",
+      "description": "Artwork saved by a child in the Drawing Studio.",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "childId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "imageData": { "type": "string", "minLength": 30, "maxLength": 800000, "pattern": "^data:image/(png|webp);base64,[A-Za-z0-9+/=]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentId", "childId", "title", "imageData", "createdAt"]
+    },
+    "LearningCategory": {
+      "title": "LearningCategory",
+      "description": "3D Island learning category metadata.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "thumbnail": { "type": "string", "maxLength": 100 },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "colorHex": { "type": "string", "maxLength": 20 },
+        "buildingName": { "type": "string", "minLength": 2, "maxLength": 80 }
+      },
+      "required": ["name", "slug", "description", "thumbnail", "sortOrder", "isActive", "colorHex", "buildingName"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Lesson belonging to a learning category.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "difficulty": { "type": "string", "enum": ["mudah", "sedang", "tantangan"] },
+        "thumbnail": { "type": "string", "maxLength": 100 },
+        "audioUrl": { "type": "string", "maxLength": 250 },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["categoryId", "title", "description", "difficulty", "thumbnail", "audioUrl", "isActive"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Interactive activity inside a lesson.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "activityType": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["lessonId", "title", "activityType", "sortOrder", "isActive"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Interactive quiz question added by admin/teachers.",
+      "type": "object",
+      "properties": {
+        "activityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "question": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "options": { "type": "array" },
+        "correctAnswer": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "explanation": { "type": "string", "maxLength": 300 },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["activityId", "question", "options", "correctAnswer", "explanation", "isActive"]
+    },
+    "AssetRecord": {
+      "title": "AssetRecord",
+      "description": "Media asset metadata managed by admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "assetType": { "type": "string", "enum": ["3d-model", "image", "audio", "avatar"] },
+        "bucket": { "type": "string", "enum": ["avatars", "3d-models", "learning-images", "learning-audio", "drawings"] },
+        "fileUrl": { "type": "string", "minLength": 3, "maxLength": 250, "pattern": "^(https?://|/[a-zA-Z0-9_./-]+$)" },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "assetType", "bucket", "fileUrl", "isActive", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private parent or teacher profile keyed by Firebase Auth UID."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin role marker documents keyed by Firebase Auth UID."
+    },
+    "/userSettings/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "User audio and parental control settings keyed by UID."
+    },
+    "/children/{childId}": {
+      "schema": { "$ref": "#/entities/ChildProfile" },
+      "description": "Child profiles owned by a parent or teacher UID."
+    },
+    "/children/{childId}/progress/{progressId}": {
+      "schema": { "$ref": "#/entities/ProgressRecord" },
+      "description": "Completed learning activity progress subcollection per child."
+    },
+    "/children/{childId}/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Milestone achievement badges subcollection per child."
+    },
+    "/children/{childId}/drawings/{drawingId}": {
+      "schema": { "$ref": "#/entities/DrawingRecord" },
+      "description": "Child artwork gallery subcollection per child."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/LearningCategory" },
+      "description": "Learning categories displayed on the 3D Island."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Lessons within each learning category."
+    },
+    "/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/Activity" },
+      "description": "Interactive activities within lessons."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Custom quiz questions for learning modules."
+    },
+    "/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/AssetRecord" },
+      "description": "Registered 3D/image/audio asset references."
+    }
+  }
+}
