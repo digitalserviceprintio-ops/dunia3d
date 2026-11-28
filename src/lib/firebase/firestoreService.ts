@@ -14,7 +14,16 @@ import {
   writeBatch,
   type Unsubscribe,
 } from 'firebase/firestore';
-import { signInWithPopup, signOut, type User } from 'firebase/auth';
+import {
+  createUserWithEmailAndPassword,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  updateProfile,
+  type User,
+} from 'firebase/auth';
 import { ADMIN_BOOTSTRAP_EMAIL, auth, db, googleProvider } from './config';
 import { handleFirestoreError, OperationType } from './errors';
 import type {
@@ -74,12 +83,15 @@ export function computeLevel(stars: number): { level: number; levelTitle: string
 function requireAuthUser(): User {
   const user = auth.currentUser;
   if (!user) {
-    throw new Error('Silakan masuk dengan akun Google terlebih dahulu.');
+    throw new Error('Silakan daftar atau masuk terlebih dahulu.');
   }
   return user;
 }
 
 async function checkIsAdmin(user: User): Promise<boolean> {
+  if (!user.emailVerified) {
+    return false;
+  }
   if (user.email === ADMIN_BOOTSTRAP_EMAIL && user.emailVerified) {
     return true;
   }
@@ -96,25 +108,100 @@ export async function signInWithGooglePopup(): Promise<User> {
   return cred.user;
 }
 
+export async function registerWithEmailPassword(
+  email: string,
+  password: string,
+  fullName: string
+): Promise<User> {
+  const cleanEmail = email.trim();
+  const cleanName = clampString(fullName, 2, 100);
+  if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    throw new Error('Masukkan alamat email yang valid.');
+  }
+  if (password.length < 6) {
+    throw new Error('Kata sandi minimal 6 karakter.');
+  }
+  if (cleanName.length < 2) {
+    throw new Error('Nama lengkap pendamping minimal 2 karakter.');
+  }
+
+  const cred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
+  await updateProfile(cred.user, { displayName: cleanName });
+  await sendEmailVerification(cred.user);
+  return cred.user;
+}
+
+export async function loginWithEmailPassword(email: string, password: string): Promise<User> {
+  const cleanEmail = email.trim();
+  if (!cleanEmail) {
+    throw new Error('Masukkan alamat email Anda.');
+  }
+  if (!password) {
+    throw new Error('Masukkan kata sandi Anda.');
+  }
+  const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
+  return cred.user;
+}
+
+export async function resendVerificationEmail(): Promise<void> {
+  const user = requireAuthUser();
+  if (user.emailVerified) return;
+  await sendEmailVerification(user);
+}
+
+export async function reloadCurrentAuthUser(): Promise<User | null> {
+  const user = auth.currentUser;
+  if (!user) return null;
+  await user.reload();
+  await user.getIdToken(true);
+  return auth.currentUser;
+}
+
+export async function resetPasswordByEmail(email: string): Promise<void> {
+  const cleanEmail = email.trim();
+  if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    throw new Error('Masukkan alamat email yang terdaftar untuk mengatur ulang kata sandi.');
+  }
+  await sendPasswordResetEmail(auth, cleanEmail);
+}
+
 export async function signOutFirebase(): Promise<void> {
   await signOut(auth);
 }
 
 export async function loadCurrentProfileState(fbUser: User): Promise<{
+  needsEmailVerification: boolean;
   needsRegistration: boolean;
   profile: Profile | null;
   isAdmin: boolean;
 }> {
+  if (!fbUser.emailVerified) {
+    let hasProfileDoc = false;
+    try {
+      const snap = await getDoc(doc(db, 'users', fbUser.uid));
+      hasProfileDoc = snap.exists();
+    } catch {
+      hasProfileDoc = false;
+    }
+    return {
+      needsEmailVerification: true,
+      needsRegistration: !hasProfileDoc,
+      profile: null,
+      isAdmin: false,
+    };
+  }
+
   const isAdmin = await checkIsAdmin(fbUser);
   const userPath = `users/${fbUser.uid}`;
   try {
     const snap = await getDoc(doc(db, 'users', fbUser.uid));
     if (!snap.exists()) {
-      return { needsRegistration: true, profile: null, isAdmin };
+      return { needsEmailVerification: false, needsRegistration: true, profile: null, isAdmin };
     }
     const data = snap.data();
     const role: UserRole = isAdmin ? 'admin' : data.role === 'teacher' ? 'teacher' : 'parent';
     return {
+      needsEmailVerification: false,
       needsRegistration: false,
       isAdmin,
       profile: {
@@ -138,13 +225,16 @@ export async function registerUserInFirestore(payload: {
   child_birth_year?: number;
 }): Promise<{ user: Profile; child?: ChildProfile }> {
   const fbUser = requireAuthUser();
+  if (!fbUser.emailVerified) {
+    throw new Error('Silakan verifikasi email Anda terlebih dahulu melalui tautan yang dikirim ke kotak masuk email.');
+  }
   const fullName = clampString(payload.full_name, 2, 100);
   if (fullName.length < 2) {
     throw new Error('Nama lengkap pendamping minimal 2 karakter.');
   }
   const email = clampString(fbUser.email || '', 5, 150);
   if (!email) {
-    throw new Error('Akun Google Anda tidak memiliki alamat email yang valid.');
+    throw new Error('Akun Anda tidak memiliki alamat email yang valid.');
   }
   const role: 'parent' | 'teacher' = payload.role === 'teacher' ? 'teacher' : 'parent';
   const childName = payload.child_name ? clampString(payload.child_name, 1, 60) : '';
@@ -225,9 +315,12 @@ export async function registerUserInFirestore(payload: {
 }
 
 export async function ensureAdminRegistration(fbUser: User): Promise<Profile> {
+  if (!fbUser.emailVerified) {
+    throw new Error('Silakan verifikasi email Administrator Anda terlebih dahulu.');
+  }
   const isAdmin = await checkIsAdmin(fbUser);
   if (!isAdmin) {
-    throw new Error('Akun Google ini belum terdaftar sebagai Administrator.');
+    throw new Error('Akun ini belum terdaftar sebagai Administrator.');
   }
   const userRef = doc(db, 'users', fbUser.uid);
   const userSnap = await getDoc(userRef);

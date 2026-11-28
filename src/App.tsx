@@ -68,6 +68,7 @@ export default function App() {
   const [route, setRoute] = useState<AppRoute>('/');
   const [authReady, setAuthReady] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
+  const [needsEmailVerification, setNeedsEmailVerification] = useState(false);
   const [needsRegistration, setNeedsRegistration] = useState(false);
   const [authUser, setAuthUser] = useState<Profile | null>(null);
   const [loginMode, setLoginMode] = useState<'register' | 'login' | 'admin'>('register');
@@ -124,38 +125,45 @@ export default function App() {
     }
   }, []);
 
-  // Firebase Auth listener
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, async (fbUser) => {
-      setFirebaseUser(fbUser);
-      if (!fbUser) {
-        setNeedsRegistration(false);
-        setAuthUser(null);
-        setChildrenList([]);
-        setActiveChild(null);
-        setChildSummary(null);
-        setSettings(DEFAULT_SETTINGS);
-        setAuthReady(true);
-        return;
-      }
+  const syncFirebaseUserState = useCallback(async (fbUser: User | null) => {
+    setFirebaseUser(fbUser);
+    if (!fbUser) {
+      setNeedsEmailVerification(false);
+      setNeedsRegistration(false);
+      setAuthUser(null);
+      setChildrenList([]);
+      setActiveChild(null);
+      setChildSummary(null);
+      setSettings(DEFAULT_SETTINGS);
+      setAuthReady(true);
+      return;
+    }
 
-      try {
-        const state = await loadCurrentProfileState(fbUser);
-        setNeedsRegistration(state.needsRegistration);
-        setAuthUser(state.profile);
-      } catch {
-        setNeedsRegistration(true);
-        setAuthUser(null);
-      } finally {
-        setAuthReady(true);
-      }
-    });
-    return () => unsub();
+    try {
+      const state = await loadCurrentProfileState(fbUser);
+      setNeedsEmailVerification(state.needsEmailVerification);
+      setNeedsRegistration(state.needsRegistration);
+      setAuthUser(state.needsEmailVerification ? null : state.profile);
+    } catch {
+      setNeedsEmailVerification(!fbUser.emailVerified);
+      setNeedsRegistration(true);
+      setAuthUser(null);
+    } finally {
+      setAuthReady(true);
+    }
   }, []);
 
-  // Load authenticated user data & attach real-time children listener only when auth is ready & signed in
+  // Firebase Auth listener
   useEffect(() => {
-    if (!authReady || !authUser) return;
+    const unsub = onAuthStateChanged(auth, (fbUser) => {
+      syncFirebaseUserState(fbUser);
+    });
+    return () => unsub();
+  }, [syncFirebaseUserState]);
+
+  // Load authenticated user data & attach real-time children listener only when auth is ready, signed in & verified
+  useEffect(() => {
+    if (!authReady || !authUser || !firebaseUser?.emailVerified) return;
     loadCurriculum();
     api.getSettings()
       .then((res) => {
@@ -186,15 +194,15 @@ export default function App() {
     );
 
     return () => unsubChildren();
-  }, [authReady, authUser, loadCurriculum]);
+  }, [authReady, authUser, firebaseUser?.emailVerified, loadCurriculum]);
 
   useEffect(() => {
-    if (authReady && authUser && activeChild) {
+    if (authReady && authUser && firebaseUser?.emailVerified && activeChild) {
       loadSummary(activeChild.id);
     } else if (!activeChild) {
       setChildSummary(null);
     }
-  }, [authReady, authUser, activeChild, loadSummary]);
+  }, [authReady, authUser, firebaseUser?.emailVerified, activeChild, loadSummary]);
 
   // Track active play minutes for parental duration guard
   useEffect(() => {
@@ -253,6 +261,7 @@ export default function App() {
   };
 
   const handleAuthSuccess = (user: Profile, createdChild?: ChildProfile) => {
+    setNeedsEmailVerification(false);
     setNeedsRegistration(false);
     setAuthUser(user);
     if (createdChild) {
@@ -273,6 +282,7 @@ export default function App() {
   const handleLogout = async () => {
     await signOutFirebase();
     setAuthUser(null);
+    setNeedsEmailVerification(false);
     setNeedsRegistration(false);
     setChildrenList([]);
     setActiveChild(null);
@@ -356,8 +366,10 @@ export default function App() {
           <LoginPage
             initialMode={loginMode}
             firebaseUser={firebaseUser}
+            needsEmailVerification={needsEmailVerification}
             needsRegistration={needsRegistration}
             onSuccess={handleAuthSuccess}
+            onRefreshAuthState={syncFirebaseUserState}
             onBackHome={() => {
               if (authUser) {
                 handleNavigate('/child');
@@ -585,8 +597,10 @@ export default function App() {
             <LoginPage
               initialMode="login"
               firebaseUser={firebaseUser}
+              needsEmailVerification={needsEmailVerification}
               needsRegistration={needsRegistration}
               onSuccess={handleAuthSuccess}
+              onRefreshAuthState={syncFirebaseUserState}
               onBackHome={() => handleNavigate('/child')}
             />
           )
@@ -602,10 +616,12 @@ export default function App() {
           ) : (
             <LoginPage
               initialMode="admin"
-              notice="Masuk dengan akun Google Administrator untuk membuka Dashboard Admin."
+              notice="Masuk dengan akun Administrator untuk membuka Dashboard Admin."
               firebaseUser={firebaseUser}
+              needsEmailVerification={needsEmailVerification}
               needsRegistration={needsRegistration}
               onSuccess={handleAuthSuccess}
+              onRefreshAuthState={syncFirebaseUserState}
               onBackHome={() => handleNavigate('/child')}
             />
           )
