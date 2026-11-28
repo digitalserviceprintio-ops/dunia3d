@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { ArrowLeft, Star } from 'lucide-react';
 import type {
@@ -27,24 +27,67 @@ import { soundEngine } from './lib/audio/soundEngine';
 import { TopNavBar } from './components/ui/TopNavBar';
 import { OfflineIndicator } from './components/ui/PWAInstallButton';
 import { CelebrationModal } from './components/ui/CelebrationModal';
-import { DuniaCeria3DCanvas } from './components/3d/DuniaCeria3DCanvas';
 import { SplashScreen, OnboardingScreen } from './components/pages/SplashAndOnboarding';
 import { ChildDashboard, CategoriesPage } from './components/pages/ChildDashboardAndCategories';
 import { LoginPage } from './components/pages/LoginPage';
-import { ParentDashboard } from './components/dashboard/ParentDashboard';
-import { AdminDashboard } from './components/dashboard/AdminDashboard';
-import { RewardsPage, ChildProfilePage } from './components/pages/RewardsAndProfilePages';
-import { SettingsPage } from './components/pages/SettingsPage';
-import { ColorsModule } from './features/colors/ColorsModule';
-import { CountingModule } from './features/counting/CountingModule';
-import { ShapesModule } from './features/shapes/ShapesModule';
-import { AlphabetModule } from './features/alphabet/AlphabetModule';
-import { AnimalsModule } from './features/animals/AnimalsModule';
-import { VehiclesModule } from './features/vehicles/VehiclesModule';
-import { HealthModule } from './features/health/HealthModule';
-import { MusicModule } from './features/music/MusicModule';
-import { DrawingStudio } from './features/drawing/DrawingStudio';
-import { PuzzleArena } from './features/puzzle/PuzzleArena';
+
+const DuniaCeria3DCanvas = lazy(() =>
+  import('./components/3d/DuniaCeria3DCanvas').then((m) => ({ default: m.DuniaCeria3DCanvas }))
+);
+const ParentDashboard = lazy(() =>
+  import('./components/dashboard/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
+);
+const AdminDashboard = lazy(() =>
+  import('./components/dashboard/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
+);
+const RewardsPage = lazy(() =>
+  import('./components/pages/RewardsAndProfilePages').then((m) => ({ default: m.RewardsPage }))
+);
+const ChildProfilePage = lazy(() =>
+  import('./components/pages/RewardsAndProfilePages').then((m) => ({ default: m.ChildProfilePage }))
+);
+const SettingsPage = lazy(() =>
+  import('./components/pages/SettingsPage').then((m) => ({ default: m.SettingsPage }))
+);
+const ColorsModule = lazy(() =>
+  import('./features/colors/ColorsModule').then((m) => ({ default: m.ColorsModule }))
+);
+const CountingModule = lazy(() =>
+  import('./features/counting/CountingModule').then((m) => ({ default: m.CountingModule }))
+);
+const ShapesModule = lazy(() =>
+  import('./features/shapes/ShapesModule').then((m) => ({ default: m.ShapesModule }))
+);
+const AlphabetModule = lazy(() =>
+  import('./features/alphabet/AlphabetModule').then((m) => ({ default: m.AlphabetModule }))
+);
+const AnimalsModule = lazy(() =>
+  import('./features/animals/AnimalsModule').then((m) => ({ default: m.AnimalsModule }))
+);
+const VehiclesModule = lazy(() =>
+  import('./features/vehicles/VehiclesModule').then((m) => ({ default: m.VehiclesModule }))
+);
+const HealthModule = lazy(() =>
+  import('./features/health/HealthModule').then((m) => ({ default: m.HealthModule }))
+);
+const MusicModule = lazy(() =>
+  import('./features/music/MusicModule').then((m) => ({ default: m.MusicModule }))
+);
+const DrawingStudio = lazy(() =>
+  import('./features/drawing/DrawingStudio').then((m) => ({ default: m.DrawingStudio }))
+);
+const PuzzleArena = lazy(() =>
+  import('./features/puzzle/PuzzleArena').then((m) => ({ default: m.PuzzleArena }))
+);
+
+const LazyViewFallback = () => (
+  <div className="mx-auto flex min-h-[50vh] max-w-md items-center justify-center p-6">
+    <div className="rounded-3xl border border-sky-200 bg-white px-8 py-6 text-center shadow-sm">
+      <div className="font-display text-lg font-bold text-sky-600">Dunia Ceria 3D 2R</div>
+      <p className="mt-1 text-xs text-slate-500">Memuat area bermain...</p>
+    </div>
+  </div>
+);
 
 const FALLBACK_CURRICULUM: CurriculumBundle = {
   categories: SEED_CATEGORIES,
@@ -486,6 +529,7 @@ export default function App() {
       <TopNavBar currentRoute={route} onNavigate={handleNavigate} authUser={authUser} />
 
       <main className="flex-1">
+        <Suspense fallback={<LazyViewFallback />}>
         {route === '/child' && (
           <ChildDashboard
             childrenList={childrenList}
@@ -637,6 +681,7 @@ export default function App() {
             }}
           />
         )}
+        </Suspense>
       </main>
 
       <CelebrationModal
